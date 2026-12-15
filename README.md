@@ -60,3 +60,17 @@ python tools/generate_market_keypoints.py --root "$ROOT" --train-dir "$SPLIT" \
 
 The masks are indexed PNGs that mirror the relative image paths. Value zero is background. Keypoint JSON maps each relative image path to `[shoulder_y, hip_y, knee_y, knee_x]`. Coordinates are normalized to `[0, 1)`, with `-1` marking missing values. MARS preprocessing supports sharding via `--shards` and `--shard` for masks and `--start` and `--limit` with separate output files for keypoints.
 
+## Citation
+
+```bibtex
+@article{hou2022rfcnet,
+  author = {Hou, Ruibing and Ma, Bingpeng and Chang, Hong and Gu, Xinqian and Shan, Shiguang and Chen, Xilin},
+  title = {Feature Completion for Occluded Person Re-Identification},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2022},
+  volume = {44},
+  number = {9},
+  pages = {4894--4912},
+  doi = {10.1109/TPAMI.2021.3079910}
+}
+```
