@@ -71,7 +71,6 @@ The masks are indexed PNGs that mirror the relative image paths. Value zero is b
   volume = {44},
   number = {9},
   pages = {4894--4912},
-  doi = {10.1109/TPAMI.2021.3079910}
 }
 
 @inproceedings{hou2019vrstc,
@@ -79,7 +78,6 @@ The masks are indexed PNGs that mirror the relative image paths. Value zero is b
   title = {VRSTC: Occlusion-Free Video Person Re-Identification},
   booktitle = {CVPR},
   year = {2019},
-  pages = {7183--7192},
-  doi = {10.1109/CVPR.2019.00735}
+  pages = {7176--7185},
 }
 ```
