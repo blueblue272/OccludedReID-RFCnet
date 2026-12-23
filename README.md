@@ -82,14 +82,3 @@ The masks are indexed PNGs that mirror the relative image paths. Value zero is b
 }
 ```
 
-## Checkpoint policy
-
-The root trainer writes `last.pt` every epoch. With `--evaluate`, omitting
-`--checkpoint` loads that file from the output directory.
-
-For `video/main.py`, the following policy applies.
-
-The trainer keeps numbered checkpoints and updates `last.pth.tar` at each
-scheduled save, including the final epoch. Evaluation with `--evaluate`
-loads `last.pth.tar` from the run directory unless you specify `--resume`.
-Test metrics are for reporting only. They do not determine which weights are saved.
