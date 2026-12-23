@@ -93,6 +93,8 @@ if not 0 <= args.label_smoothing <= 1:
     parser.error('--label-smoothing must be between 0 and 1')
 
 def main():
+    if args.evaluate and not args.resume:
+        args.resume = osp.join(args.save_dir, 'last.pth.tar')
     os.environ['CUDA_VISIBLE_DEVICES'] = args.gpu_devices
     rank = int(os.environ.get('RANK', 0))
     world = int(os.environ.get('WORLD_SIZE', 1))
@@ -277,8 +279,6 @@ def main():
 
     start_time = time.time()
     train_time = 0
-    best_rank1 = checkpoint.get('best_rank1', -np.inf) if checkpoint else -np.inf
-    best_epoch = checkpoint.get('best_epoch', 0) if checkpoint else 0
     print_time("==> Start training")
 
     for epoch in range(start_epoch, args.max_epoch):
@@ -313,10 +313,6 @@ def main():
             with torch.no_grad():
                 rank1 = test(eval_model, queryloader, galleryloader, use_gpu)
 
-            is_best = rank1 > best_rank1
-            if is_best: 
-                best_rank1 = rank1
-                best_epoch = epoch + 1
 
             if use_gpu: state_dict = model.module.state_dict()
             else: state_dict = model.state_dict()
@@ -326,20 +322,16 @@ def main():
                 'epoch': epoch,
                 'optimizer': optimizer.state_dict(),
                 'scheduler': scheduler.state_dict(),
-                'best_rank1': float(best_rank1),
-                'best_epoch': best_epoch,
                 'foreground': foreground,
                 'keypoints': keypoints,
                 'label_smoothing': args.label_smoothing,
-            }, is_best, osp.join(args.save_dir, 'checkpoint_ep' + str(epoch+1) + '.pth.tar'))
+            }, osp.join(args.save_dir, 'checkpoint_ep' + str(epoch+1) + '.pth.tar'))
             if distributed:
                 dist.barrier()
 
     if rank != 0:
         dist.destroy_process_group()
         return
-
-    print_time("==> Best Rank-1 {:.1%}, achieved at epoch {}".format(best_rank1, best_epoch))
 
     elapsed = round(time.time() - start_time)
     elapsed = str(datetime.timedelta(seconds=elapsed))

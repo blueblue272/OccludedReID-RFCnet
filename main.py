@@ -67,7 +67,7 @@ def options():
     if args.simple_reid and args.video:
         parser.error('--simple-reid is for image datasets')
     if args.evaluate and not args.checkpoint:
-        parser.error('--evaluate requires --checkpoint')
+        args.checkpoint = args.output / 'last.pt'
     if not args.evaluate and args.supervision == 'full' and (not args.mask_root or not args.keypoints):
         parser.error('full supervision requires --mask-root and --keypoints')
     if not args.evaluate and args.supervision == 'rgb' and (args.mask_root or args.keypoints):
@@ -190,11 +190,11 @@ def main():
                         sampler=RandomIdentitySampler(train, num_instances=4), **loader_options)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=.0005)
     scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones, gamma=.1)
-    first_epoch, best = 1, -1.
+    first_epoch = 1
     if state is not None:
         if state.get('training_options', dict(warmup_epochs=0, label_smoothing=0.)) != training_options:
             raise ValueError('Checkpoint warmup or label smoothing configuration differs')
-        first_epoch, best = state['epoch'] + 1, state['best']
+        first_epoch = state['epoch'] + 1
         optimizer.load_state_dict(state['optimizer'])
         scheduler.load_state_dict(state['scheduler'])
 
@@ -233,18 +233,13 @@ def main():
                               (totals / steps).tolist()))
         print(f'Epoch {epoch}/{args.epochs}: {losses} lr={epoch_lr:g}', flush=True)
         scheduler.step()
-        score = -1.
         if epoch % args.eval_every == 0 or epoch == args.epochs:
-            score = evaluate(model, query, gallery, args, device, False, loader_options)
-        improved = score > best
-        best = max(best, score)
+            evaluate(model, query, gallery, args, device, False, loader_options)
         payload = dict(state_dict=network.state_dict(), optimizer=optimizer.state_dict(),
                        scheduler=scheduler.state_dict(), epoch=epoch, dataset=args.dataset,
                        model_options=model_options, assignment_weight=args.assignment_weight,
-                       training_options=training_options, best=best)
+                       training_options=training_options)
         save(payload, args.output / 'last.pt')
-        if improved:
-            save(payload, args.output / 'best.pt')
         if epoch % args.eval_every == 0 or epoch == args.epochs:
             save(payload, args.output / f'epoch{epoch}.pt')
     if args.video:
