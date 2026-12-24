@@ -6,9 +6,9 @@ Reimplementation of [Feature Completion for Occluded Person Re-Identification](h
 
 | Dataset | Checkpoint |
 | --- | --- |
-| Market-1501 | `rfcnet-market1501-final.pt` |
-| MSMT17 | `rfcnet-msmt17-final.pt` |
-| MARS | `rfcnet-mars-final.pth.tar` |
+| Market-1501 | [`rfcnet-market1501-final.pt`](https://github.com/blueblue272/OccludedReID-RFCnet/releases/download/v1.0.0/rfcnet-market1501-final.pt) |
+| MSMT17 | [`rfcnet-msmt17-final.pt`](https://github.com/blueblue272/OccludedReID-RFCnet/releases/download/v1.0.0/rfcnet-msmt17-final.pt) |
+| MARS | [`rfcnet-mars-final.pth.tar`](https://github.com/blueblue272/OccludedReID-RFCnet/releases/download/v1.0.0/rfcnet-mars-final.pth.tar) |
 
 Place the checkpoints in `weights/`. The evaluation command loads the final
 checkpoint for the selected dataset automatically. Use `--checkpoint PATH`
