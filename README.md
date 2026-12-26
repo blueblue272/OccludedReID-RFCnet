@@ -72,13 +72,5 @@ The masks are indexed PNGs that mirror the relative image paths. Value zero is b
   number = {9},
   pages = {4894--4912},
 }
-
-@inproceedings{hou2019vrstc,
-  author = {Hou, Ruibing and Ma, Bingpeng and Chang, Hong and Gu, Xinqian and Shan, Shiguang and Chen, Xilin},
-  title = {VRSTC: Occlusion-Free Video Person Re-Identification},
-  booktitle = {CVPR},
-  year = {2019},
-  pages = {7176--7185},
-}
 ```
 
